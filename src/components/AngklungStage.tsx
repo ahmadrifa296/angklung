@@ -432,37 +432,37 @@ export default function AngklungStage() {
 
       {/* Main Interactive Angklung Stage */}
       <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-4 pb-4 sm:pb-6">
-        {/* Centered Large Presentation Team Banner */}
+        {/* Centered Large Presentation Team Text (no dark card background) */}
         <div className="flex flex-1 items-center justify-center py-2">
           <aside
             aria-label="Anggota Kelompok 4"
-            className="w-full max-w-4xl rounded-2xl border border-white/20 bg-zinc-950/65 px-6 py-5 text-center shadow-2xl backdrop-blur-md sm:px-10 sm:py-6"
+            className="w-full max-w-4xl px-4 text-center"
           >
-            <h2 className="text-2xl font-bold tracking-wider text-amber-400 uppercase sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-wider text-amber-300 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-4xl">
               Kelompok 4
             </h2>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
-              <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
-                <p className="text-base font-semibold text-stone-100 sm:text-lg">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-8">
+              <div>
+                <p className="text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                   Raka Ardiansyah
                 </p>
-                <p className="mt-1 font-mono text-sm tabular-nums text-amber-200/95 sm:text-base">
+                <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg">
                   241232056
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
-                <p className="text-base font-semibold text-stone-100 sm:text-lg">
+              <div>
+                <p className="text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                   Muhammad Ismail
                 </p>
-                <p className="mt-1 font-mono text-sm tabular-nums text-amber-200/95 sm:text-base">
+                <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg">
                   241233086
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
-                <p className="text-base font-semibold text-stone-100 sm:text-lg">
+              <div>
+                <p className="text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                   Muhammad Arief Rahman
                 </p>
-                <p className="mt-1 font-mono text-sm tabular-nums text-amber-200/95 sm:text-base">
+                <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg">
                   241232047
                 </p>
               </div>
