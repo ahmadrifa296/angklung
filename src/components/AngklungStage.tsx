@@ -430,40 +430,46 @@ export default function AngklungStage() {
         )}
       </header>
 
-      {/* Presentation Team Badge */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl justify-end">
-        <aside
-          aria-label="Anggota Kelompok 4"
-          className="rounded-xl border border-white/15 bg-zinc-950/65 px-4 py-2.5 shadow-xl backdrop-blur-md"
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-            Kelompok 4
-          </p>
-          <ul className="mt-1 space-y-0.5 text-xs text-stone-100 sm:text-[13px]">
-            <li className="flex items-center justify-between gap-5">
-              <span>Raka Ardiansyah</span>
-              <span className="font-mono tabular-nums text-zinc-300">
-                241232056
-              </span>
-            </li>
-            <li className="flex items-center justify-between gap-5">
-              <span>Muhammad Ismail</span>
-              <span className="font-mono tabular-nums text-zinc-300">
-                241233086
-              </span>
-            </li>
-            <li className="flex items-center justify-between gap-5">
-              <span>Muhammad Arief Rahman</span>
-              <span className="font-mono tabular-nums text-zinc-300">
-                241232047
-              </span>
-            </li>
-          </ul>
-        </aside>
-      </div>
-
       {/* Main Interactive Angklung Stage */}
-      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 flex flex-col justify-end pb-4 sm:pb-6">
+      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-4 pb-4 sm:pb-6">
+        {/* Centered Large Presentation Team Banner */}
+        <div className="flex flex-1 items-center justify-center py-2">
+          <aside
+            aria-label="Anggota Kelompok 4"
+            className="w-full max-w-4xl rounded-2xl border border-white/20 bg-zinc-950/65 px-6 py-5 text-center shadow-2xl backdrop-blur-md sm:px-10 sm:py-6"
+          >
+            <h2 className="text-2xl font-bold tracking-wider text-amber-400 uppercase sm:text-3xl">
+              Kelompok 4
+            </h2>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+              <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
+                <p className="text-base font-semibold text-stone-100 sm:text-lg">
+                  Raka Ardiansyah
+                </p>
+                <p className="mt-1 font-mono text-sm tabular-nums text-amber-200/95 sm:text-base">
+                  241232056
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
+                <p className="text-base font-semibold text-stone-100 sm:text-lg">
+                  Muhammad Ismail
+                </p>
+                <p className="mt-1 font-mono text-sm tabular-nums text-amber-200/95 sm:text-base">
+                  241233086
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
+                <p className="text-base font-semibold text-stone-100 sm:text-lg">
+                  Muhammad Arief Rahman
+                </p>
+                <p className="mt-1 font-mono text-sm tabular-nums text-amber-200/95 sm:text-base">
+                  241232047
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
         <div className="stage-scroll overflow-x-auto pb-2">
           <div className="relative mx-auto min-w-[920px] w-full">
             {/* Continuous Wooden Stage Rack (Jagrag) aligned beneath the angklungs */}
