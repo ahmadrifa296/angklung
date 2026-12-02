@@ -9,11 +9,19 @@ import {
   type OctaveMultiplier,
   type PlayMode,
 } from "@/lib/angklungAudio";
+import {
+  SABILULUNGAN_BEAT_MS,
+  SABILULUNGAN_STEPS,
+} from "@/lib/sabilulungan";
 
 const CENTOK_VISUAL_MS = 210;
 
 const NOTE_BY_KEY = new Map<string, AngklungNote>(
   ANGKLUNG_NOTES.map((note) => [note.keyHint.toUpperCase(), note])
+);
+
+const NOTE_BY_ID = new Map<string, AngklungNote>(
+  ANGKLUNG_NOTES.map((note) => [note.id, note])
 );
 
 function getKeyFromEvent(e: KeyboardEvent): string {
@@ -27,11 +35,15 @@ export default function AngklungStage() {
   const [mode, setMode] = useState<PlayMode>("kurulung");
   const [octave, setOctave] = useState<OctaveMultiplier>(1);
   const [showKeyGuide, setShowKeyGuide] = useState<boolean>(false);
+  const [isPlayingSong, setIsPlayingSong] = useState<boolean>(false);
+  const [currentLyric, setCurrentLyric] = useState<string>("");
   const [activeNoteIds, setActiveNoteIds] = useState<Set<string>>(() => new Set());
 
   const engineRef = useRef<AngklungAudioEngine | null>(null);
   const activePointersRef = useRef<Map<number, string>>(new Map());
   const activeKeysRef = useRef<Set<string>>(new Set());
+  const activeSongNotesRef = useRef<Set<string>>(new Set());
+  const songTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
   const pulseTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(
     new Map()
   );
@@ -64,7 +76,10 @@ export default function AngklungStage() {
   }, []);
 
   const isNoteHeld = useCallback((noteId: string): boolean => {
-    if (activeKeysRef.current.has(noteId)) {
+    if (
+      activeKeysRef.current.has(noteId) ||
+      activeSongNotesRef.current.has(noteId)
+    ) {
       return true;
     }
     for (const heldNoteId of activePointersRef.current.values()) {
@@ -137,7 +152,26 @@ export default function AngklungStage() {
     [getEngine, isNoteHeld, syncVisualNoteState]
   );
 
+  const clearSongTimers = useCallback(() => {
+    for (const timer of songTimersRef.current) {
+      clearTimeout(timer);
+    }
+    songTimersRef.current.clear();
+  }, []);
+
+  const stopSong = useCallback(() => {
+    clearSongTimers();
+    for (const noteId of Array.from(activeSongNotesRef.current)) {
+      activeSongNotesRef.current.delete(noteId);
+      releaseNoteIfIdle(noteId);
+    }
+    setIsPlayingSong(false);
+    setCurrentLyric("");
+  }, [clearSongTimers, releaseNoteIfIdle]);
+
   const stopAllActiveNotes = useCallback(() => {
+    clearSongTimers();
+    activeSongNotesRef.current.clear();
     activePointersRef.current.clear();
     activeKeysRef.current.clear();
     for (const timer of pulseTimersRef.current.values()) {
@@ -146,25 +180,114 @@ export default function AngklungStage() {
     pulseTimersRef.current.clear();
     engineRef.current?.stopAll();
     setActiveNoteIds(new Set());
+    setIsPlayingSong(false);
+    setCurrentLyric("");
+  }, [clearSongTimers]);
+
+  const startSong = useCallback(() => {
+    stopSong();
+    const engine = getEngine();
+    engine.preload();
+    setIsPlayingSong(true);
+
+    let elapsedMs = 20;
+    for (const step of SABILULUNGAN_STEPS) {
+      const startAt = elapsedMs;
+      const holdMs = Math.max(
+        90,
+        Math.round(step.holdBeats * SABILULUNGAN_BEAT_MS)
+      );
+
+      const startTimer = setTimeout(() => {
+        songTimersRef.current.delete(startTimer);
+        const note = NOTE_BY_ID.get(step.noteId);
+        if (!note) return;
+
+        setCurrentLyric(step.lyric);
+        const alreadyHeld = isNoteHeld(note.id);
+        activeSongNotesRef.current.add(note.id);
+        triggerNoteStart(note, alreadyHeld);
+
+        // Soft polyphonic bamboo ensemble pulse on bar accents
+        if (step.harmonyIds) {
+          for (const hId of step.harmonyIds) {
+            if (hId === note.id || activeSongNotesRef.current.has(hId)) continue;
+            const hNote = NOTE_BY_ID.get(hId);
+            if (!hNote) continue;
+            engine.startNote(
+              hNote.id,
+              hNote.frequency,
+              "centok",
+              octaveRef.current,
+              0.38
+            );
+            clearPulseTimer(hNote.id);
+            syncVisualNoteState(hNote.id, true);
+            const hPulse = setTimeout(() => {
+              pulseTimersRef.current.delete(hNote.id);
+              if (!isNoteHeld(hNote.id)) {
+                syncVisualNoteState(hNote.id, false);
+              }
+            }, 160);
+            pulseTimersRef.current.set(hNote.id, hPulse);
+          }
+        }
+      }, startAt);
+      songTimersRef.current.add(startTimer);
+
+      const releaseTimer = setTimeout(() => {
+        songTimersRef.current.delete(releaseTimer);
+        if (activeSongNotesRef.current.delete(step.noteId)) {
+          releaseNoteIfIdle(step.noteId);
+        }
+      }, startAt + holdMs);
+      songTimersRef.current.add(releaseTimer);
+
+      elapsedMs += Math.round(step.durationBeats * SABILULUNGAN_BEAT_MS);
+    }
+
+    const endTimer = setTimeout(() => {
+      songTimersRef.current.delete(endTimer);
+      stopSong();
+    }, elapsedMs + 150);
+    songTimersRef.current.add(endTimer);
+  }, [
+    clearPulseTimer,
+    getEngine,
+    isNoteHeld,
+    releaseNoteIfIdle,
+    stopSong,
+    syncVisualNoteState,
+    triggerNoteStart,
+  ]);
+
+  const handleToggleSong = useCallback(() => {
+    if (isPlayingSong) {
+      stopSong();
+    } else {
+      startSong();
+    }
+  }, [isPlayingSong, startSong, stopSong]);
+
+  const handleModeChange = useCallback((nextMode: PlayMode) => {
+    if (nextMode === modeRef.current) return;
+    engineRef.current?.stopAll();
+    activePointersRef.current.clear();
+    activeKeysRef.current.clear();
+    activeSongNotesRef.current.clear();
+    setActiveNoteIds(new Set());
+    setMode(nextMode);
   }, []);
 
-  const handleModeChange = useCallback(
-    (nextMode: PlayMode) => {
-      if (nextMode === modeRef.current) return;
-      stopAllActiveNotes();
-      setMode(nextMode);
-    },
-    [stopAllActiveNotes]
-  );
-
-  const handleOctaveChange = useCallback(
-    (nextOctave: OctaveMultiplier) => {
-      if (nextOctave === octaveRef.current) return;
-      stopAllActiveNotes();
-      setOctave(nextOctave);
-    },
-    [stopAllActiveNotes]
-  );
+  const handleOctaveChange = useCallback((nextOctave: OctaveMultiplier) => {
+    if (nextOctave === octaveRef.current) return;
+    engineRef.current?.stopAll();
+    activePointersRef.current.clear();
+    activeKeysRef.current.clear();
+    activeSongNotesRef.current.clear();
+    setActiveNoteIds(new Set());
+    setOctave(nextOctave);
+  }, []);
 
   const handlePointerDown = useCallback(
     (note: AngklungNote, e: React.PointerEvent<HTMLButtonElement>) => {
@@ -245,6 +368,7 @@ export default function AngklungStage() {
     document.addEventListener("visibilitychange", handleVisibilityOrBlur);
 
     const pulseTimers = pulseTimersRef.current;
+    const songTimers = songTimersRef.current;
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
@@ -252,6 +376,10 @@ export default function AngklungStage() {
       window.removeEventListener("blur", stopAllActiveNotes);
       document.removeEventListener("visibilitychange", handleVisibilityOrBlur);
 
+      for (const timer of songTimers) {
+        clearTimeout(timer);
+      }
+      songTimers.clear();
       for (const timer of pulseTimers.values()) {
         clearTimeout(timer);
       }
@@ -362,6 +490,20 @@ export default function AngklungStage() {
               </button>
             </div>
 
+            {/* Play Sabilulungan Button */}
+            <button
+              type="button"
+              onClick={handleToggleSong}
+              aria-pressed={isPlayingSong}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all sm:text-sm cursor-pointer ${
+                isPlayingSong
+                  ? "border-amber-400 bg-amber-500 text-zinc-950 shadow-[0_0_16px_rgba(245,158,11,0.45)]"
+                  : "border-amber-400/50 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25"
+              }`}
+            >
+              <span>{isPlayingSong ? "■ Stop" : "▶ Sabilulungan"}</span>
+            </button>
+
             {/* Keyboard Guide Toggle */}
             <button
               type="button"
@@ -469,6 +611,12 @@ export default function AngklungStage() {
             </div>
           </aside>
         </div>
+
+        {isPlayingSong && currentLyric && (
+          <p className="text-center text-base font-semibold tracking-wide text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+            ♪ {currentLyric}
+          </p>
+        )}
 
         <div className="stage-scroll overflow-x-auto pb-2">
           <div className="relative mx-auto min-w-[920px] w-full">

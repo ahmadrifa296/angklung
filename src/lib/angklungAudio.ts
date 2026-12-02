@@ -248,7 +248,8 @@ export class AngklungAudioEngine {
   private playSampleCentok(
     ctx: AudioContext,
     sample: DecodedSample,
-    playbackRate: number
+    playbackRate: number,
+    volumeMultiplier = 1
   ): void {
     if (!this.masterGain || this.isDisposed) return;
     const now = ctx.currentTime;
@@ -263,11 +264,12 @@ export class AngklungAudioEngine {
     );
     const holdEnd = now + realSliceSec * 0.42;
     const fadeEnd = now + realSliceSec;
+    const targetGain = sample.gainScale * 1.15 * volumeMultiplier;
 
     const tapGain = ctx.createGain();
     tapGain.gain.setValueAtTime(0.0001, now);
-    tapGain.gain.linearRampToValueAtTime(sample.gainScale * 1.15, now + 0.005);
-    tapGain.gain.setValueAtTime(sample.gainScale * 1.15, holdEnd);
+    tapGain.gain.linearRampToValueAtTime(targetGain, now + 0.005);
+    tapGain.gain.setValueAtTime(targetGain, holdEnd);
     tapGain.gain.exponentialRampToValueAtTime(0.0005, fadeEnd);
 
     source.connect(tapGain);
@@ -286,14 +288,18 @@ export class AngklungAudioEngine {
     ctx: AudioContext,
     noteId: string,
     sample: DecodedSample,
-    playbackRate: number
+    playbackRate: number,
+    volumeMultiplier = 1
   ): void {
     if (!this.masterGain || this.isDisposed) return;
 
     const now = ctx.currentTime;
     const voiceGain = ctx.createGain();
     voiceGain.gain.setValueAtTime(0.0001, now);
-    voiceGain.gain.linearRampToValueAtTime(sample.gainScale, now + 0.012);
+    voiceGain.gain.linearRampToValueAtTime(
+      sample.gainScale * volumeMultiplier,
+      now + 0.012
+    );
     voiceGain.connect(this.masterGain);
 
     const voice: ActiveSampleVoice = {
@@ -469,17 +475,18 @@ export class AngklungAudioEngine {
     noteId: string,
     baseFrequency: number,
     mode: PlayMode,
-    octave: OctaveMultiplier
+    octave: OctaveMultiplier,
+    volumeMultiplier = 1
   ): void {
     if (mode === "centok") {
-      this.triggerSynthStrike(baseFrequency, octave, 0.96, 0.36);
+      this.triggerSynthStrike(baseFrequency, octave, 0.96 * volumeMultiplier, 0.36);
       return;
     }
 
     this.triggerSynthStrike(
       baseFrequency,
       octave,
-      0.88 + Math.random() * 0.12,
+      (0.88 + Math.random() * 0.12) * volumeMultiplier,
       0.19
     );
 
@@ -489,7 +496,7 @@ export class AngklungAudioEngine {
       const cadenceAccent = step % 2 === 0 ? 0.94 : 0.78;
       const organicVelocity = Math.min(
         1,
-        cadenceAccent * (0.82 + Math.random() * 0.26)
+        cadenceAccent * (0.82 + Math.random() * 0.26) * volumeMultiplier
       );
       this.triggerSynthStrike(baseFrequency, octave, organicVelocity, 0.16);
     }, KURULUNG_SYNTH_INTERVAL_MS);
@@ -505,7 +512,8 @@ export class AngklungAudioEngine {
     noteId: string,
     baseFrequency: number,
     mode: PlayMode,
-    octave: OctaveMultiplier
+    octave: OctaveMultiplier,
+    volumeMultiplier = 1
   ): void {
     this.stopNote(noteId);
 
@@ -514,16 +522,28 @@ export class AngklungAudioEngine {
 
     const mapping = SAMPLE_MAP[noteId]?.[octave];
     if (!mapping) {
-      this.startSynthFallback(noteId, baseFrequency, mode, octave);
+      this.startSynthFallback(
+        noteId,
+        baseFrequency,
+        mode,
+        octave,
+        volumeMultiplier
+      );
       return;
     }
 
     const cached = this.decodedSamples.get(mapping.fileIndex);
     if (cached) {
       if (mode === "centok") {
-        this.playSampleCentok(ctx, cached, mapping.playbackRate);
+        this.playSampleCentok(ctx, cached, mapping.playbackRate, volumeMultiplier);
       } else {
-        this.playSampleKurulung(ctx, noteId, cached, mapping.playbackRate);
+        this.playSampleKurulung(
+          ctx,
+          noteId,
+          cached,
+          mapping.playbackRate,
+          volumeMultiplier
+        );
       }
       return;
     }
@@ -542,12 +562,24 @@ export class AngklungAudioEngine {
 
       if (sample) {
         if (mode === "centok") {
-          this.playSampleCentok(ctx, sample, mapping.playbackRate);
+          this.playSampleCentok(ctx, sample, mapping.playbackRate, volumeMultiplier);
         } else {
-          this.playSampleKurulung(ctx, noteId, sample, mapping.playbackRate);
+          this.playSampleKurulung(
+            ctx,
+            noteId,
+            sample,
+            mapping.playbackRate,
+            volumeMultiplier
+          );
         }
       } else {
-        this.startSynthFallback(noteId, baseFrequency, mode, octave);
+        this.startSynthFallback(
+          noteId,
+          baseFrequency,
+          mode,
+          octave,
+          volumeMultiplier
+        );
       }
     });
   }
