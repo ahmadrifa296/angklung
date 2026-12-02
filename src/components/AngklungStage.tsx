@@ -277,11 +277,11 @@ export default function AngklungStage() {
           sizes="100vw"
           className="object-cover object-center select-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/48 to-black/82 backdrop-blur-[1.5px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/50" />
       </div>
 
       {/* Control Toolbar */}
-      <header className="relative z-10 mx-auto w-full max-w-7xl rounded-2xl border border-white/10 bg-zinc-950/70 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:px-6">
+      <header className="relative z-10 mx-auto w-full max-w-7xl rounded-2xl border border-white/15 bg-zinc-950/70 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Title & Active Status */}
           <div className="flex items-start justify-between gap-4">
@@ -442,7 +442,7 @@ export default function AngklungStage() {
 
       {/* Main Interactive Angklung Stage */}
       <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 flex flex-col justify-center">
-        <div className="relative rounded-3xl border border-white/10 bg-black/42 px-3 pt-6 pb-5 shadow-[0_25px_70px_rgba(0,0,0,0.7)] backdrop-blur-[3px] sm:px-6 sm:pt-10 sm:pb-7">
+        <div className="relative rounded-3xl border border-white/15 bg-black/12 px-3 pt-6 pb-5 shadow-[0_25px_70px_rgba(0,0,0,0.55)] sm:px-6 sm:pt-10 sm:pb-7">
           {/* Subtle top spotlight gradient */}
           <div
             aria-hidden="true"
@@ -496,8 +496,8 @@ export default function AngklungStage() {
                           style={{
                             height: `${note.heightPercent}%`,
                             filter: isActive
-                              ? "drop-shadow(0 0 18px rgba(245, 158, 11, 0.72))"
-                              : "drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65))",
+                              ? "drop-shadow(0 0 18px rgba(245, 158, 11, 0.85))"
+                              : "drop-shadow(0 10px 14px rgba(0, 0, 0, 0.82))",
                           }}
                           className={`relative z-10 flex items-end justify-center transition-[filter,transform] duration-100 ${
                             isActive
@@ -576,8 +576,10 @@ export default function AngklungStage() {
       </main>
 
       {/* Minimalist Footer */}
-      <footer className="relative z-10 mx-auto w-full max-w-7xl text-center text-xs text-zinc-300/80 drop-shadow">
-        Angklung Kromatik Virtual • Sampel Audio Bambu Asli + Web Audio API
+      <footer className="relative z-10 mx-auto w-full max-w-7xl text-center text-xs text-zinc-200/90">
+        <span className="inline-block rounded-full bg-black/45 px-3 py-1 backdrop-blur-sm">
+          Angklung Kromatik Virtual • Sampel Audio Bambu Asli + Web Audio API
+        </span>
       </footer>
     </div>
   );
