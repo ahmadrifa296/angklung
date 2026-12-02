@@ -266,9 +266,22 @@ export default function AngklungStage() {
   );
 
   return (
-    <div className="min-h-screen w-full bg-[radial-gradient(ellipse_at_top,_rgba(180,83,9,0.14),_transparent_60%)] px-3 py-4 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+    <div className="relative min-h-screen w-full overflow-hidden px-3 py-4 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+      {/* Scenic Sundanese Saung Background */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+        <Image
+          src="/images/bg-saung.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center select-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/48 to-black/82 backdrop-blur-[1.5px]" />
+      </div>
+
       {/* Control Toolbar */}
-      <header className="mx-auto w-full max-w-7xl rounded-2xl border border-zinc-800/80 bg-zinc-900/75 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:px-6">
+      <header className="relative z-10 mx-auto w-full max-w-7xl rounded-2xl border border-white/10 bg-zinc-950/70 px-4 py-3.5 shadow-2xl backdrop-blur-md sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Title & Active Status */}
           <div className="flex items-start justify-between gap-4">
@@ -428,8 +441,8 @@ export default function AngklungStage() {
       </header>
 
       {/* Main Interactive Angklung Stage */}
-      <main className="mx-auto w-full max-w-7xl flex-1 flex flex-col justify-center">
-        <div className="relative rounded-3xl border border-zinc-800/80 bg-gradient-to-b from-zinc-900/60 via-zinc-950/90 to-black/95 px-3 pt-6 pb-5 shadow-[0_25px_70px_rgba(0,0,0,0.75)] sm:px-6 sm:pt-10 sm:pb-7">
+      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 flex flex-col justify-center">
+        <div className="relative rounded-3xl border border-white/10 bg-black/42 px-3 pt-6 pb-5 shadow-[0_25px_70px_rgba(0,0,0,0.7)] backdrop-blur-[3px] sm:px-6 sm:pt-10 sm:pb-7">
           {/* Subtle top spotlight gradient */}
           <div
             aria-hidden="true"
@@ -563,7 +576,7 @@ export default function AngklungStage() {
       </main>
 
       {/* Minimalist Footer */}
-      <footer className="mx-auto w-full max-w-7xl text-center text-xs text-zinc-500">
+      <footer className="relative z-10 mx-auto w-full max-w-7xl text-center text-xs text-zinc-300/80 drop-shadow">
         Angklung Kromatik Virtual • Sampel Audio Bambu Asli + Web Audio API
       </footer>
     </div>
