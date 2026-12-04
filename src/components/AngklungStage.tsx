@@ -450,7 +450,7 @@ export default function AngklungStage() {
       {/* Scenic Sundanese Saung Background */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
         <Image
-          src="/images/bg-saung.jpg"
+          src="/images/bg-saung-hd.jpg"
           alt=""
           fill
           priority
