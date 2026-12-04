@@ -638,12 +638,21 @@ export default function AngklungStage() {
 
       {/* Main Interactive Angklung Stage */}
       <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-4 pb-4 sm:pb-6">
-        {/* Centered Large Presentation Team Text (no dark card background) */}
+        {/* Centered Large Presentation Team Text + ISBI Logo (no dark card background) */}
         <div className="flex flex-1 items-center justify-center py-2">
           <aside
-            aria-label="Anggota Kelompok 4"
+            aria-label="Anggota Kelompok 4 ISBI Bandung"
             className="w-full max-w-4xl px-4 text-center"
           >
+            <Image
+              src="/images/logo-isbi.png"
+              alt="Logo Institut Seni Budaya Indonesia Bandung"
+              width={402}
+              height={402}
+              priority
+              draggable={false}
+              className="mx-auto mb-2.5 h-16 w-16 rounded-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)] select-none sm:h-20 sm:w-20"
+            />
             <h2 className="text-2xl font-bold tracking-wider text-amber-300 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-4xl">
               Kelompok 4
             </h2>
