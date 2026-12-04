@@ -53,6 +53,7 @@ const SAMPLE_MAP: Record<string, Record<OctaveMultiplier, SampleMapping>> = {
   G4: { 1: { fileIndex: 12, playbackRate: 1 }, 2: { fileIndex: 12, playbackRate: 2 } },
   "G#4": { 1: { fileIndex: 13, playbackRate: 1 }, 2: { fileIndex: 13, playbackRate: 2 } },
   A4: { 1: { fileIndex: 1, playbackRate: 1 }, 2: { fileIndex: 1, playbackRate: 2 } },
+  "A#4": { 1: { fileIndex: 2, playbackRate: 1 }, 2: { fileIndex: 2, playbackRate: 2 } },
 };
 
 const AUDIO_FILE_INDICES = Array.from({ length: 13 }, (_, i) => i + 1);
