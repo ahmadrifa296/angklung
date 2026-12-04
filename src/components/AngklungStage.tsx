@@ -446,7 +446,7 @@ export default function AngklungStage() {
   );
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden px-3 py-4 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+    <div className="stage-shell relative min-h-dvh w-full overflow-x-hidden px-2.5 py-3 sm:px-6 sm:py-5 flex flex-col justify-between gap-2.5 sm:gap-4">
       {/* Scenic Sundanese Saung Background */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
         <Image
@@ -461,26 +461,28 @@ export default function AngklungStage() {
       </div>
 
       {/* Control Toolbar */}
-      <header className="relative z-10 mx-auto w-full max-w-7xl rounded-2xl border border-white/15 bg-zinc-950/70 px-4 py-3 shadow-2xl backdrop-blur-md sm:px-6">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <header className="stage-toolbar relative z-10 mx-auto w-full min-w-0 max-w-7xl rounded-2xl border border-white/15 bg-zinc-950/75 px-3 py-2.5 shadow-2xl backdrop-blur-md sm:px-6 sm:py-3">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
           {/* Title & Active Status */}
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]" />
-            <h1 className="text-lg font-semibold tracking-tight text-stone-100 sm:text-xl">
-              Angklung Kromatik Virtual
-            </h1>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]" />
+              <h1 className="truncate text-base font-semibold tracking-tight text-stone-100 sm:text-xl">
+                Angklung Kromatik Virtual
+              </h1>
+            </div>
             {activeLabels.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-medium text-amber-300 ring-1 ring-amber-400/35">
+              <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-300 ring-1 ring-amber-400/35 sm:text-xs">
                 {activeLabels.join(" + ")}
               </span>
             )}
           </div>
 
-          {/* Mode, Octave & Key Guide Controls */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          {/* Mode, Octave & Song Controls */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Play Mode Switch */}
             <div
-              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-1"
+              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5 sm:p-1"
               role="group"
               aria-label="Mode permainan angklung"
             >
@@ -488,7 +490,7 @@ export default function AngklungStage() {
                 type="button"
                 onClick={() => handleModeChange("kurulung")}
                 aria-pressed={mode === "kurulung"}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all sm:text-sm ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   mode === "kurulung"
                     ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.35)]"
                     : "text-zinc-400 hover:text-zinc-200"
@@ -500,7 +502,7 @@ export default function AngklungStage() {
                 type="button"
                 onClick={() => handleModeChange("centok")}
                 aria-pressed={mode === "centok"}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all sm:text-sm ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   mode === "centok"
                     ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.35)]"
                     : "text-zinc-400 hover:text-zinc-200"
@@ -512,7 +514,7 @@ export default function AngklungStage() {
 
             {/* Octave Switch */}
             <div
-              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-1"
+              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5 sm:p-1"
               role="group"
               aria-label="Pilih oktaf"
             >
@@ -520,31 +522,33 @@ export default function AngklungStage() {
                 type="button"
                 onClick={() => handleOctaveChange(1)}
                 aria-pressed={octave === 1}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all sm:px-3 sm:text-sm ${
+                className={`rounded-lg px-2 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   octave === 1
                     ? "bg-stone-200 text-zinc-950"
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
-                Oktaf 1× (A3–A4)
+                <span className="lg:hidden">Oktaf 1×</span>
+                <span className="hidden lg:inline">Oktaf 1× (A3–A4)</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleOctaveChange(2)}
                 aria-pressed={octave === 2}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all sm:px-3 sm:text-sm ${
+                className={`rounded-lg px-2 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   octave === 2
                     ? "bg-stone-200 text-zinc-950"
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
-                Oktaf 2× (A4–A5)
+                <span className="lg:hidden">Oktaf 2×</span>
+                <span className="hidden lg:inline">Oktaf 2× (A4–A5)</span>
               </button>
             </div>
 
             {/* Play Song Switch */}
             <div
-              className="inline-flex items-center rounded-xl border border-amber-500/30 bg-zinc-950/80 p-1"
+              className="inline-flex items-center rounded-xl border border-amber-500/30 bg-zinc-950/80 p-0.5 sm:p-1"
               role="group"
               aria-label="Putar lagu Sunda"
             >
@@ -556,7 +560,7 @@ export default function AngklungStage() {
                     type="button"
                     onClick={() => handleToggleSong(song.id)}
                     aria-pressed={isActive}
-                    className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all sm:px-3 sm:text-sm cursor-pointer ${
+                    className={`rounded-lg px-2 py-1 text-xs font-semibold transition-all sm:px-3 sm:py-1.5 sm:text-sm cursor-pointer ${
                       isActive
                         ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.45)]"
                         : "text-amber-300/90 hover:bg-amber-500/15 hover:text-amber-200"
@@ -568,12 +572,12 @@ export default function AngklungStage() {
               })}
             </div>
 
-            {/* Keyboard Guide Toggle */}
+            {/* Keyboard Guide Toggle (desktop/tablet) */}
             <button
               type="button"
               onClick={() => setShowKeyGuide((prev) => !prev)}
               aria-expanded={showKeyGuide}
-              className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
+              className={`hidden sm:inline-flex rounded-xl border px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
                 showKeyGuide
                   ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
                   : "border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-zinc-200"
@@ -637,12 +641,12 @@ export default function AngklungStage() {
       </header>
 
       {/* Main Interactive Angklung Stage */}
-      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-4 pb-4 sm:pb-6">
+      <main className="stage-main relative z-10 mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col justify-between gap-2 pb-1 sm:gap-4 sm:pb-6">
         {/* Centered Large Presentation Team Text + ISBI Logo (no dark card background) */}
-        <div className="flex flex-1 items-center justify-center py-2">
+        <div className="stage-team-wrap flex flex-1 items-center justify-center py-1 sm:py-2">
           <aside
             aria-label="Anggota Kelompok 4 ISBI Bandung"
-            className="w-full max-w-4xl px-4 text-center"
+            className="w-full max-w-4xl px-2 text-center sm:px-4"
           >
             <Image
               src="/images/logo-isbi.png"
@@ -651,33 +655,33 @@ export default function AngklungStage() {
               height={402}
               priority
               draggable={false}
-              className="mx-auto mb-2.5 h-16 w-16 rounded-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)] select-none sm:h-20 sm:w-20"
+              className="stage-team-logo mx-auto mb-1.5 h-14 w-14 rounded-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)] select-none sm:mb-2.5 sm:h-20 sm:w-20"
             />
-            <h2 className="text-2xl font-bold tracking-wider text-amber-300 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-4xl">
+            <h2 className="stage-team-title text-xl font-bold tracking-wider text-amber-300 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-4xl">
               Kelompok 4
             </h2>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-8">
+            <div className="stage-team-grid mt-2 grid grid-cols-1 gap-1.5 sm:mt-4 sm:grid-cols-3 sm:gap-8">
               <div>
-                <p className="text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+                <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                   Raka Ardiansyah
                 </p>
-                <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg">
+                <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
                   241232056
                 </p>
               </div>
               <div>
-                <p className="text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+                <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                   Muhammad Ismail
                 </p>
-                <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg">
+                <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
                   241233086
                 </p>
               </div>
               <div>
-                <p className="text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+                <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                   Muhammad Arief Rahman
                 </p>
-                <p className="mt-0.5 font-mono text-base font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg">
+                <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
                   241232047
                 </p>
               </div>
@@ -686,123 +690,129 @@ export default function AngklungStage() {
         </div>
 
         {playingSongId !== null && currentLyric && (
-          <p className="text-center text-base font-semibold tracking-wide text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+          <p className="px-2 text-center text-sm font-semibold tracking-wide text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
             ♪ {currentLyric}
           </p>
         )}
 
-        <div className="stage-scroll overflow-x-auto pb-2">
-          <div className="relative mx-auto min-w-[920px] w-full">
-            {/* Continuous Wooden Stage Rack (Jagrag) aligned beneath the angklungs */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[50px] rounded-xl border border-amber-900/60 bg-gradient-to-b from-[#4a2e19]/95 via-[#2d1a0d]/95 to-[#1a0f07]/95 shadow-[0_14px_32px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(251,191,36,0.22)]"
-            >
-              <div className="absolute inset-x-0 top-0 h-[3px] rounded-t-xl bg-gradient-to-r from-amber-700/30 via-amber-400/45 to-amber-700/30" />
-            </div>
+        <div className="w-full min-w-0">
+          <div className="stage-scroll w-full overflow-x-auto pb-1.5 touch-pan-x sm:pb-2">
+            <div className="relative mx-auto min-w-[680px] sm:min-w-[760px] lg:min-w-[920px] w-full">
+              {/* Continuous Wooden Stage Rack (Jagrag) aligned beneath the angklungs */}
+              <div
+                aria-hidden="true"
+                className="stage-rack-bar pointer-events-none absolute inset-x-0 bottom-0 h-[44px] sm:h-[50px] rounded-xl border border-amber-900/60 bg-gradient-to-b from-[#4a2e19]/95 via-[#2d1a0d]/95 to-[#1a0f07]/95 shadow-[0_14px_32px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(251,191,36,0.22)]"
+              >
+                <div className="absolute inset-x-0 top-0 h-[3px] rounded-t-xl bg-gradient-to-r from-amber-700/30 via-amber-400/45 to-amber-700/30" />
+              </div>
 
-            {/* 13 Chromatic Angklung Columns */}
-            <div className="relative z-10 flex items-end justify-between gap-1 px-2 sm:gap-1.5">
-              {ANGKLUNG_NOTES.map((note) => {
-                const isActive = activeNoteIds.has(note.id);
-                const liveFreq = (note.frequency * octave).toFixed(2);
-                return (
-                  <button
-                    key={note.id}
-                    type="button"
-                    aria-label={`Nada ${note.label} (${note.isSharp ? "Kres" : "Natural"}), ${liveFreq} Hz, tombol ${note.keyHint}`}
-                    aria-pressed={isActive}
-                    onPointerDown={(e) => handlePointerDown(note, e)}
-                    onPointerUp={(e) => handlePointerEnd(e.pointerId)}
-                    onPointerCancel={(e) => handlePointerEnd(e.pointerId)}
-                    onLostPointerCapture={(e) => handlePointerEnd(e.pointerId)}
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="group relative flex flex-1 min-w-[62px] flex-col items-center touch-none select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:rounded-xl"
-                  >
-                    {/* Angklung standing area aligned flush bottom onto the wooden rack */}
-                    <div className="relative flex h-[200px] w-full items-end justify-center sm:h-[225px] lg:h-[245px]">
-                      {/* Soft ambient amber glow halo when active */}
-                      <span
-                        aria-hidden="true"
-                        style={{ height: `${note.heightPercent}%` }}
-                        className={`pointer-events-none absolute bottom-0 inset-x-1 rounded-full bg-amber-400/25 blur-xl transition-opacity duration-150 ${
-                          isActive
-                            ? "opacity-100"
-                            : "opacity-0 group-hover:opacity-35"
-                        }`}
-                      />
-
-                      {/* Dynamic proportional height wrapper aligned to bottom */}
-                      <div
-                        style={{
-                          height: `${note.heightPercent}%`,
-                          filter: isActive
-                            ? "drop-shadow(0 0 18px rgba(245, 158, 11, 0.85))"
-                            : "drop-shadow(0 10px 14px rgba(0, 0, 0, 0.82))",
-                        }}
-                        className={`relative z-10 flex items-end justify-center transition-[filter,transform] duration-100 ${
-                          isActive
-                            ? "angklung-active"
-                            : "group-hover:-translate-y-0.5"
-                        }`}
-                      >
-                        <Image
-                          src="/images/angklung.png"
-                          alt={`Angklung ${note.label}`}
-                          width={420}
-                          height={848}
-                          priority
-                          draggable={false}
-                          style={{
-                            filter: note.isSharp
-                              ? "brightness(0.56) sepia(0.45) hue-rotate(-28deg) saturate(1.25) contrast(1.22)"
-                              : "brightness(1.03) contrast(1.04)",
-                          }}
-                          className="h-full w-auto max-w-none object-contain object-bottom pointer-events-none select-none"
+              {/* 13 Chromatic Angklung Columns */}
+              <div className="relative z-10 flex items-end justify-between gap-1 px-1.5 sm:gap-1.5 sm:px-2">
+                {ANGKLUNG_NOTES.map((note) => {
+                  const isActive = activeNoteIds.has(note.id);
+                  const liveFreq = (note.frequency * octave).toFixed(2);
+                  return (
+                    <button
+                      key={note.id}
+                      type="button"
+                      aria-label={`Nada ${note.label} (${note.isSharp ? "Kres" : "Natural"}), ${liveFreq} Hz, tombol ${note.keyHint}`}
+                      aria-pressed={isActive}
+                      onPointerDown={(e) => handlePointerDown(note, e)}
+                      onPointerUp={(e) => handlePointerEnd(e.pointerId)}
+                      onPointerCancel={(e) => handlePointerEnd(e.pointerId)}
+                      onLostPointerCapture={(e) => handlePointerEnd(e.pointerId)}
+                      onContextMenu={(e) => e.preventDefault()}
+                      className="group relative flex flex-1 min-w-[46px] sm:min-w-[52px] lg:min-w-[60px] flex-col items-center touch-none select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:rounded-xl"
+                    >
+                      {/* Angklung standing area aligned flush bottom onto the wooden rack */}
+                      <div className="stage-angklung-area relative flex h-[155px] w-full items-end justify-center sm:h-[215px] lg:h-[245px]">
+                        {/* Soft ambient amber glow halo when active */}
+                        <span
+                          aria-hidden="true"
+                          style={{ height: `${note.heightPercent}%` }}
+                          className={`pointer-events-none absolute bottom-0 inset-x-1 rounded-full bg-amber-400/25 blur-xl transition-opacity duration-150 ${
+                            isActive
+                              ? "opacity-100"
+                              : "opacity-0 group-hover:opacity-35"
+                          }`}
                         />
-                      </div>
-                    </div>
 
-                    {/* Note Pedestal Label inside the wooden rack */}
-                    <div className="flex h-[50px] w-full items-center justify-center py-1.5">
-                      <div
-                        className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1.5 transition-all ${
-                          isActive
-                            ? "border-amber-400/80 bg-amber-500/20 shadow-[0_0_14px_rgba(245,158,11,0.3)]"
-                            : note.isSharp
-                              ? "border-zinc-800/90 bg-zinc-950/75 group-hover:border-amber-700/60"
-                              : "border-amber-900/40 bg-stone-900/60 group-hover:border-amber-600/50"
-                        }`}
-                      >
-                        <span
-                          className={`text-xs font-bold sm:text-sm ${
+                        {/* Dynamic proportional height wrapper aligned to bottom */}
+                        <div
+                          style={{
+                            height: `${note.heightPercent}%`,
+                            filter: isActive
+                              ? "drop-shadow(0 0 18px rgba(245, 158, 11, 0.85))"
+                              : "drop-shadow(0 10px 14px rgba(0, 0, 0, 0.82))",
+                          }}
+                          className={`relative z-10 flex items-end justify-center transition-[filter,transform] duration-100 ${
                             isActive
-                              ? "text-amber-300"
-                              : note.isSharp
-                                ? "text-zinc-300"
-                                : "text-amber-100"
+                              ? "angklung-active"
+                              : "group-hover:-translate-y-0.5"
                           }`}
                         >
-                          {note.label}
-                        </span>
-                        <span
-                          className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none ${
-                            isActive
-                              ? "bg-amber-400 text-zinc-950"
-                              : note.isSharp
-                                ? "bg-zinc-800 text-zinc-400"
-                                : "bg-stone-800 text-amber-200/80"
-                          }`}
-                        >
-                          {note.keyHint}
-                        </span>
+                          <Image
+                            src="/images/angklung.png"
+                            alt={`Angklung ${note.label}`}
+                            width={420}
+                            height={848}
+                            priority
+                            draggable={false}
+                            style={{
+                              filter: note.isSharp
+                                ? "brightness(0.56) sepia(0.45) hue-rotate(-28deg) saturate(1.25) contrast(1.22)"
+                                : "brightness(1.03) contrast(1.04)",
+                            }}
+                            className="h-full w-auto max-w-none object-contain object-bottom pointer-events-none select-none"
+                          />
+                        </div>
                       </div>
-                    </div>
-                  </button>
-                );
-              })}
+
+                      {/* Note Pedestal Label inside the wooden rack */}
+                      <div className="stage-rack-bar flex h-[44px] sm:h-[50px] w-full items-center justify-center py-1 sm:py-1.5">
+                        <div
+                          className={`flex w-full items-center justify-center gap-1 rounded-lg border px-1 py-1 sm:gap-1.5 sm:px-1.5 sm:py-1.5 transition-all ${
+                            isActive
+                              ? "border-amber-400/80 bg-amber-500/20 shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                              : note.isSharp
+                                ? "border-zinc-800/90 bg-zinc-950/75 group-hover:border-amber-700/60"
+                                : "border-amber-900/40 bg-stone-900/60 group-hover:border-amber-600/50"
+                          }`}
+                        >
+                          <span
+                            className={`text-xs font-bold sm:text-sm ${
+                              isActive
+                                ? "text-amber-300"
+                                : note.isSharp
+                                  ? "text-zinc-300"
+                                  : "text-amber-100"
+                            }`}
+                          >
+                            {note.label}
+                          </span>
+                          <span
+                            className={`hidden sm:inline-flex rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none ${
+                              isActive
+                                ? "bg-amber-400 text-zinc-950"
+                                : note.isSharp
+                                  ? "bg-zinc-800 text-zinc-400"
+                                  : "bg-stone-800 text-amber-200/80"
+                            }`}
+                          >
+                            {note.keyHint}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
+
+          <p className="mt-0.5 text-center text-[11px] font-medium text-white/75 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:hidden">
+            ‹ Geser kanan/kiri untuk semua 13 nada ›
+          </p>
         </div>
       </main>
     </div>
