@@ -468,18 +468,18 @@ export default function AngklungStage() {
       </div>
 
       {/* Control Toolbar */}
-      <header className="stage-toolbar relative z-10 mx-auto w-full min-w-0 max-w-7xl rounded-2xl border border-white/15 bg-zinc-950/75 px-3 py-2.5 shadow-2xl backdrop-blur-md sm:px-6 sm:py-3">
+      <header className="stage-toolbar relative z-10 mx-auto w-full min-w-0 max-w-7xl bg-transparent px-3 py-2 sm:px-6 sm:py-2.5">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
           {/* Title & Active Status */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]" />
-              <h1 className="truncate text-base font-semibold tracking-tight text-stone-100 sm:text-xl">
+              <h1 className="truncate text-base font-semibold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
                 Angklung Kromatik Virtual
               </h1>
             </div>
             {activeLabels.length > 0 && (
-              <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-300 ring-1 ring-amber-400/35 sm:text-xs">
+              <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-500/25 px-2.5 py-0.5 text-[11px] font-medium text-amber-200 ring-1 ring-amber-400/45 backdrop-blur-sm sm:text-xs">
                 {activeLabels.join(" + ")}
               </span>
             )}
@@ -489,7 +489,7 @@ export default function AngklungStage() {
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Play Mode Switch */}
             <div
-              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5 sm:p-1"
+              className="inline-flex items-center rounded-xl border border-white/25 bg-black/25 p-0.5 backdrop-blur-sm sm:p-1"
               role="group"
               aria-label="Mode permainan angklung"
             >
@@ -500,7 +500,7 @@ export default function AngklungStage() {
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   mode === "kurulung"
                     ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.35)]"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    : "text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] hover:text-white"
                 }`}
               >
                 Kurulung
@@ -512,7 +512,7 @@ export default function AngklungStage() {
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   mode === "centok"
                     ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.35)]"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    : "text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] hover:text-white"
                 }`}
               >
                 Centok
@@ -521,7 +521,7 @@ export default function AngklungStage() {
 
             {/* Octave Switch */}
             <div
-              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5 sm:p-1"
+              className="inline-flex items-center rounded-xl border border-white/25 bg-black/25 p-0.5 backdrop-blur-sm sm:p-1"
               role="group"
               aria-label="Pilih oktaf"
             >
@@ -531,8 +531,8 @@ export default function AngklungStage() {
                 aria-pressed={octave === 1}
                 className={`rounded-lg px-2 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   octave === 1
-                    ? "bg-stone-200 text-zinc-950"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-stone-100 text-zinc-950"
+                    : "text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] hover:text-white"
                 }`}
               >
                 <span className="lg:hidden">Oktaf 1×</span>
@@ -544,8 +544,8 @@ export default function AngklungStage() {
                 aria-pressed={octave === 2}
                 className={`rounded-lg px-2 py-1 text-xs font-medium transition-all sm:px-3 sm:py-1.5 sm:text-sm ${
                   octave === 2
-                    ? "bg-stone-200 text-zinc-950"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-stone-100 text-zinc-950"
+                    : "text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] hover:text-white"
                 }`}
               >
                 <span className="lg:hidden">Oktaf 2×</span>
@@ -555,7 +555,7 @@ export default function AngklungStage() {
 
             {/* Play Song Switch */}
             <div
-              className="inline-flex items-center rounded-xl border border-amber-500/30 bg-zinc-950/80 p-0.5 sm:p-1"
+              className="inline-flex items-center rounded-xl border border-amber-400/40 bg-black/25 p-0.5 backdrop-blur-sm sm:p-1"
               role="group"
               aria-label="Putar lagu Sunda"
             >
@@ -570,7 +570,7 @@ export default function AngklungStage() {
                     className={`rounded-lg px-2 py-1 text-xs font-semibold transition-all sm:px-3 sm:py-1.5 sm:text-sm cursor-pointer ${
                       isActive
                         ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.45)]"
-                        : "text-amber-300/90 hover:bg-amber-500/15 hover:text-amber-200"
+                        : "text-amber-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] hover:bg-amber-500/20 hover:text-amber-200"
                     }`}
                   >
                     {isActive ? `■ ${song.title}` : `▶ ${song.title}`}
@@ -584,10 +584,10 @@ export default function AngklungStage() {
               type="button"
               onClick={() => setShowKeyGuide((prev) => !prev)}
               aria-expanded={showKeyGuide}
-              className={`hidden sm:inline-flex rounded-xl border px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
+              className={`hidden sm:inline-flex rounded-xl border px-3 py-2 text-xs font-medium backdrop-blur-sm transition-colors sm:text-sm ${
                 showKeyGuide
-                  ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
-                  : "border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-zinc-200"
+                  ? "border-amber-400/50 bg-amber-500/25 text-amber-200"
+                  : "border-white/25 bg-black/25 text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] hover:text-white"
               }`}
             >
               Tombol
@@ -597,7 +597,7 @@ export default function AngklungStage() {
 
         {/* Keyboard Shortcut Legend */}
         {showKeyGuide && (
-          <div className="mt-3.5 border-t border-zinc-800/80 pt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-3 rounded-xl border border-white/15 bg-black/55 px-3.5 py-2.5 backdrop-blur-md flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-400">
               <div className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-200/80" />
