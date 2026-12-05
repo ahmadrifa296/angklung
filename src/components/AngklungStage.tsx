@@ -17,6 +17,13 @@ import {
 
 const CENTOK_VISUAL_MS = 210;
 
+const TEAM_MEMBERS = [
+  { name: "Raka Ardiansyah", nim: "241232056" },
+  { name: "Muhammad Ismail", nim: "241233086" },
+  { name: "Muhammad Arief Rahman", nim: "241232047" },
+  { name: "Arip Ardiansyah", nim: "241233072" },
+] as const;
+
 const NOTE_BY_KEY = new Map<string, AngklungNote>(
   ANGKLUNG_NOTES.map((note) => [note.keyHint.toUpperCase(), note])
 );
@@ -646,7 +653,7 @@ export default function AngklungStage() {
         <div className="stage-team-wrap flex flex-1 items-center justify-center py-1 sm:py-2">
           <aside
             aria-label="Anggota Kelompok 4 ISBI Bandung"
-            className="w-full max-w-4xl px-2 text-center sm:px-4"
+            className="w-full max-w-6xl px-2 text-center sm:px-4"
           >
             <Image
               src="/images/logo-isbi.png"
@@ -660,31 +667,17 @@ export default function AngklungStage() {
             <h2 className="stage-team-title text-xl font-bold tracking-wider text-amber-300 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-4xl">
               Kelompok 4
             </h2>
-            <div className="stage-team-grid mt-2 grid grid-cols-1 gap-1.5 sm:mt-4 sm:grid-cols-3 sm:gap-8">
-              <div>
-                <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
-                  Raka Ardiansyah
-                </p>
-                <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
-                  241232056
-                </p>
-              </div>
-              <div>
-                <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
-                  Muhammad Ismail
-                </p>
-                <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
-                  241233086
-                </p>
-              </div>
-              <div>
-                <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
-                  Muhammad Arief Rahman
-                </p>
-                <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
-                  241232047
-                </p>
-              </div>
+            <div className="stage-team-grid mt-2 grid grid-cols-1 gap-1.5 sm:mt-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+              {TEAM_MEMBERS.map((member) => (
+                <div key={member.nim}>
+                  <p className="stage-team-name text-sm font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-lg xl:text-xl">
+                    {member.name}
+                  </p>
+                  <p className="stage-team-nim font-mono text-xs font-medium tabular-nums text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:mt-0.5 sm:text-lg">
+                    {member.nim}
+                  </p>
+                </div>
+              ))}
             </div>
           </aside>
         </div>
