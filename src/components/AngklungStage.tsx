@@ -448,13 +448,6 @@ export default function AngklungStage() {
     };
   }, [getEngine, isNoteHeld, releaseNoteIfIdle, stopAllActiveNotes, triggerNoteStart]);
 
-  const activeLabels =
-    playingSongId === null
-      ? ANGKLUNG_NOTES.filter((n) => activeNoteIds.has(n.id)).map(
-          (n) => n.label
-        )
-      : [];
-
   return (
     <div className="stage-shell relative min-h-dvh w-full overflow-x-hidden px-2.5 py-3 sm:px-6 sm:py-5 flex flex-col justify-between gap-2.5 sm:gap-4">
       {/* Scenic Sundanese Saung Background */}
@@ -473,19 +466,12 @@ export default function AngklungStage() {
       {/* Control Toolbar */}
       <header className="stage-toolbar relative z-10 mx-auto w-full min-w-0 max-w-7xl bg-transparent px-3 py-2 sm:px-6 sm:py-2.5">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-          {/* Title & Active Status */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]" />
-              <h1 className="truncate text-base font-semibold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
-                Angklung Kromatik Virtual
-              </h1>
-            </div>
-            {activeLabels.length > 0 && (
-              <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-500/25 px-2.5 py-0.5 text-[11px] font-medium text-amber-200 ring-1 ring-amber-400/45 backdrop-blur-sm sm:text-xs">
-                {activeLabels.join(" + ")}
-              </span>
-            )}
+          {/* Title */}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]" />
+            <h1 className="truncate text-base font-semibold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+              Angklung Kromatik Virtual
+            </h1>
           </div>
 
           {/* Mode, Octave & Song Controls */}
