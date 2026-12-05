@@ -448,9 +448,12 @@ export default function AngklungStage() {
     };
   }, [getEngine, isNoteHeld, releaseNoteIfIdle, stopAllActiveNotes, triggerNoteStart]);
 
-  const activeLabels = ANGKLUNG_NOTES.filter((n) => activeNoteIds.has(n.id)).map(
-    (n) => n.label
-  );
+  const activeLabels =
+    playingSongId === null
+      ? ANGKLUNG_NOTES.filter((n) => activeNoteIds.has(n.id)).map(
+          (n) => n.label
+        )
+      : [];
 
   return (
     <div className="stage-shell relative min-h-dvh w-full overflow-x-hidden px-2.5 py-3 sm:px-6 sm:py-5 flex flex-col justify-between gap-2.5 sm:gap-4">
